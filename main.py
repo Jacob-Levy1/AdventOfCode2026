@@ -38,6 +38,8 @@ def download_inputs(session):
                     f"Solution for Day {day} of Advent of Code {year}.\n"
                     f"Made by {os.environ.get('username', "Anonymous")} on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}.\n"
                     '"""\n\n'
+                    'with open(f"day{day}/data.txt") as f:\n'
+                    "    data = f.read()\n\n"
                     "def main():\n    pass\n\n\n"
                     'if __name__ == "__main__":\n'
                     "    main()"
