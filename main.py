@@ -31,18 +31,19 @@ def download_inputs(session):
     for day in range(1, available_day_count() + 1):
         os.makedirs(f"day{day}", exist_ok=True)
         if not os.path.exists(f"day{day}/solution.py"):
-            os.touch(f"day{day}/solution.py")
             with open(f"day{day}/solution.py", "w") as f:
                 f.write(
                     '"""\n'
                     f"Solution for Day {day} of Advent of Code {year}.\n"
                     f"Made by {os.environ.get('username', "Anonymous")} on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}.\n"
                     '"""\n\n'
-                    'with open(f"day{day}/data.txt") as f:\n'
+                    f'with open("day{day}/data.txt") as f:\n'
                     "    data = f.read()\n\n"
-                    "def main():\n    pass\n\n\n"
+                    "def main_part1():\n    pass\n\n"
+                    "def main_part2():\n    pass\n\n"
+                    "def main():\n    main_part1()\n    main_part2()\n\n"
                     'if __name__ == "__main__":\n'
-                    "    main()"
+                    "    main\n"
                 )
         if not os.path.exists(f"day{day}/data.txt"):
             url = f"https://adventofcode.com/{year}/day/{day}/input"
