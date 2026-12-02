@@ -43,7 +43,7 @@ def download_inputs(session):
                     "def main_part2():\n    pass\n\n"
                     "def main():\n    main_part1()\n    main_part2()\n\n"
                     'if __name__ == "__main__":\n'
-                    "    main\n"
+                    "    main()\n"
                 )
         if not os.path.exists(f"day{day}/data.txt"):
             url = f"https://adventofcode.com/{year}/day/{day}/input"
@@ -64,7 +64,7 @@ if __name__ == "__main__":
     except requests.exceptions.RequestException as e:
         print(f"Error downloading inputs: {e}")
     try:
-        day = int(input("Enter the day number (1-25): "))
+        day = 2  # int(input("Enter the day number (1-25): "))
     except ValueError:
         raise SystemExit("Enter a whole number from 1 to 25.")
 
