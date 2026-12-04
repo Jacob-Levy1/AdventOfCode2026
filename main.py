@@ -38,7 +38,7 @@ def download_inputs(session):
                     f"Made by {os.environ.get('username', "Anonymous")} on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}.\n"
                     '"""\n\n'
                     f'with open("day{day}/data.txt") as f:\n'
-                    "    data = f.read()\n\n"
+                    "    data = f.read().strip()\n\n"
                     "def main_part1():\n    pass\n\n"
                     "def main_part2():\n    pass\n\n"
                     "def main():\n    main_part1()\n    main_part2()\n\n"
@@ -64,7 +64,7 @@ if __name__ == "__main__":
     except requests.exceptions.RequestException as e:
         print(f"Error downloading inputs: {e}")
     try:
-        day = 2  # int(input("Enter the day number (1-25): "))
+        day = 4  # int(input("Enter the day number (1-25): "))
     except ValueError:
         raise SystemExit("Enter a whole number from 1 to 25.")
 
